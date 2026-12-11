@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="cover.jpg" alt="Jalees Cover" width="100%">
+<img src="cover.png" alt="Jalees Cover" width="100%">
 
 # Jalees
 
@@ -17,6 +17,19 @@
 <a href="LICENSE"><img src="https://img.shields.io/github/license/eenmeem/jalees?style=for-the-badge&color=64748b&labelColor=0f172a" alt="License"></a>
 
 <br>
+
+</div>
+
+---
+
+## Screenshots
+
+<div align="center">
+
+| | |
+| :---: | :---: |
+| <img src="cover1.png" alt="Screenshot 1" width="100%"> | <img src="cover2.png" alt="Screenshot 2" width="100%"> |
+| <img src="cover3.png" alt="Screenshot 3" width="100%"> | <img src="cover4.png" alt="Screenshot 4" width="100%"> |
 
 </div>
 
