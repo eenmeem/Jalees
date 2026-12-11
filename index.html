@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جليس — تطبيق المواقيت والقرآن والأذكار لأندرويد</title>
+<meta name="claude:search" content="صفحة تعريفية بتطبيق جليس لأندرويد: مواقيت الصلاة والمصحف والأحاديث والأذكار والإذاعات. فيها هاتف تفاعلي بشكل التطبيق الحقيقي وعرض لخمسة ويدجت على شاشة هاتف رئيسية، وزر تحميل APK. تصميم داكن أخضر هادئ.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#34b585;--pd:rgba(52,181,133,.16);--bg:#0b0f0d;--s1:#111714;--s2:#171e1a;--s3:#1e2722;--t:#ecf3ee;--t2:#c5d0c9;--t3:#8d9a92;--bd:#25302a;--hair:rgba(37,48,42,.6);color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--t);font:400 15px/1.8 'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.star{display:inline-block;width:14px;height:14px;background:var(--p);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l3 4.8L20.5 3.5 19.2 9 24 12l-4.8 3 1.3 5.5-5.5-1.3L12 24l-3-4.8-5.5 1.3L4.8 15 0 12l4.8-3L3.5 3.5 9 4.8z'/%3E%3C/svg%3E")}
+/* site */
+header.top{border-bottom:1px solid var(--bd)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px 'Amiri',serif}
+.logo small{font:500 11px 'IBM Plex Sans Arabic';color:var(--t3);letter-spacing:.5px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:999px;background:var(--p);color:#06130d;font-weight:700;font-size:14px}
+.btn.ghost{background:none;color:var(--t2);border:1px solid var(--bd)}
+.btn:active{transform:scale(.97)}
+.hero{display:grid;gap:40px;padding:48px 0 64px;align-items:center}
+.eyebrow{display:flex;gap:10px;align-items:center;color:var(--t3);font-size:13px;margin-bottom:14px}
+h1{font:700 clamp(54px,11vw,104px)/1 'Amiri',serif;letter-spacing:-1px}
+.lead{max-width:30em;color:var(--t2);font-size:17px;margin:18px 0 26px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.index{margin-top:40px;border-top:1px solid var(--bd);counter-reset:i}
+.index li{list-style:none;counter-increment:i;display:grid;grid-template-columns:34px 1fr;gap:4px 8px;padding:11px 0;border-bottom:1px solid var(--hair)}
+.index li::before{content:counter(i,arabic-indic);color:var(--p);font:700 14px 'Amiri';padding-top:2px}
+.index b{font-weight:600}.index span{grid-column:2;color:var(--t3);font-size:13px;line-height:1.7}
+h2{font:700 clamp(30px,5vw,44px)/1.2 'Amiri',serif;margin:8px 0 10px}
+section.blk{border-top:1px solid var(--bd);padding:64px 0}
+.two{display:grid;gap:44px;align-items:center}
+.sec-lab{display:flex;gap:8px;align-items:center;color:var(--p);font-size:13px;font-weight:600}
+.copy p{color:var(--t2);max-width:30em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
+.chip{padding:7px 16px;border-radius:999px;border:1px solid var(--bd);color:var(--t3);font-size:13px;font-weight:500;transition:.15s}
+.chip.on{background:var(--pd);border-color:var(--p);color:var(--p);font-weight:700}
+.wdesc{color:var(--t3);font-size:13.5px;min-height:3.6em;max-width:30em}
+.ctl{min-height:42px}
+.spec{margin-top:8px}.spec div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:14px}
+.spec dt{color:var(--t3);flex:none}.spec dd{color:var(--t2);text-align:left;direction:ltr;font-size:13px}
+footer{border-top:1px solid var(--bd);padding:26px 0 40px;color:var(--t3);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hero>*,.two>*{min-width:0}body{padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(max-width:899px){.hero{gap:0;padding:32px 0 48px}.hero>div:first-child{display:contents}.hero>div:last-child{order:1;margin-top:40px}.index{order:2}.lead{font-size:16px}.cta .btn{flex:1;justify-content:center}section.blk{padding:48px 0}.chip{padding:9px 16px}.ctl .btn{width:100%;justify-content:center}.copy p,.wdesc{max-width:none}}
+@media(min-width:900px){.hero{grid-template-columns:1.1fr .9fr}.two{grid-template-columns:.9fr 1.1fr}.two.rev{grid-template-columns:1.1fr .9fr}}
+/* phone shell */
+.pw{--s:1;position:relative;width:calc(372px*var(--s));height:calc(760px*var(--s));margin-inline:auto}
+.phone{position:absolute;top:0;right:0;width:372px;height:760px;transform:scale(var(--s));transform-origin:top right;border-radius:52px;background:#050706;padding:6px;box-shadow:0 0 0 1.5px #2a332e,0 40px 80px -30px #000}
+.scr{position:relative;width:360px;height:748px;border-radius:46px;overflow:hidden;background:var(--bg)}
+.sb{position:absolute;top:0;inset-inline:0;height:34px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;z-index:30;direction:ltr;pointer-events:none}
+.sb i{display:flex;gap:5px;align-items:center}.sb i s{width:12px;height:8px;border-radius:2px;background:var(--t);opacity:.85;text-decoration:none}
+.cam{position:absolute;top:11px;left:50%;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #0d1210;z-index:31}
+.gest{position:absolute;bottom:7px;left:50%;width:118px;height:4px;margin-left:-59px;border-radius:4px;background:var(--t);opacity:.5;z-index:40}
+/* app */
+.page{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding:0 16px 110px;display:none}
+.page::-webkit-scrollbar{display:none}.page.on{display:block}
+.sky{margin:0 -16px;padding:46px 16px 22px;background:radial-gradient(ellipse at 75% 0,rgba(52,181,133,.16),transparent 60%),linear-gradient(#0f2128,#0d1814 70%,var(--bg));position:relative}
+.sky::before{content:"";position:absolute;inset:0;background:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 62% 18%,#fff6,transparent),radial-gradient(1.5px 1.5px at 85% 42%,#fff7,transparent),radial-gradient(1px 1px at 38% 55%,#fff5,transparent),radial-gradient(1px 1px at 8% 66%,#fff5,transparent)}
+.hh{display:flex;justify-content:space-between;align-items:center;position:relative}
+.hh b{font-size:17.6px;font-weight:700}
+.pf{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:var(--pd);display:flex;align-items:center;justify-content:center;font-size:20px}
+.sky .d{font-size:32px;font-weight:900;line-height:1;margin-top:18px;position:relative;letter-spacing:-.5px}
+.sky .tm{font-size:16.8px;font-weight:600;direction:ltr;text-align:right;margin-top:6px;position:relative}
+.sky .hj{font-size:14px;font-weight:700;margin-top:6px;position:relative}
+.sky .gr,.sky .lc{font-size:12px;color:var(--t3);position:relative}
+.sky .lc{display:flex;align-items:center;gap:4px;margin-top:4px}
+.ringcard{background:var(--s1);border:1px solid var(--bd);border-radius:28px;padding:20px 16px 16px;margin-top:-6px;position:relative;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.ring{position:relative;width:190px;height:190px;margin:4px auto 14px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg);transform-origin:center}
+.ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+.ring .bg{stroke:var(--s3)}.ring .fg{stroke:var(--p);stroke-dasharray:603.2;stroke-dashoffset:150}
+.rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.rc small{font-size:12px;color:var(--t2)}.rc small b{color:var(--p)}
+.rc .tmr{font-size:24px;font-weight:700;color:var(--p);direction:ltr;font-variant-numeric:tabular-nums;margin:2px 0 8px;letter-spacing:.5px}
+.rc em{font-style:normal;font-size:12px;font-weight:600;padding:4px 11px;border-radius:99px;background:rgba(52,181,133,.1);border:1px dashed rgba(52,181,133,.3)}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;background:var(--s1);border:1px solid var(--hair);border-radius:24px;padding:10px 2px;min-height:90px;cursor:pointer;transition:transform .12s,background .15s}
+.cell:active{transform:scale(.96)}
+.cell.nx{border-color:var(--p);background:var(--pd)}
+.cell.done{background:color-mix(in srgb,var(--p) 7%,var(--s1) 93%)}.cell.done .v{opacity:.55}
+.cell .iw{width:30px;height:30px;border-radius:50%;background:var(--pd);color:var(--p);display:flex;align-items:center;justify-content:center;font-size:15px}
+.cell.done .iw{background:var(--p);color:var(--bg)}
+.cell .n{font-size:12px;font-weight:700;color:var(--t2);white-space:nowrap}
+.cell .v{font-size:13px;font-weight:700;direction:ltr;font-variant-numeric:tabular-nums;line-height:1.3}
+.cell .v span{display:block;font-size:11px;font-weight:600;color:var(--t3);direction:rtl}
+.g4 .cell{min-height:74px;border-radius:18px;border-color:var(--bd);cursor:default}
+.g4 .cell:active{transform:none}
+.sh{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;color:var(--t2);margin:18px 2px 10px}
+.sh::after{content:"";flex:1;height:1px;background:linear-gradient(to left,var(--hair),transparent)}
+.ts{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--t2);margin:16px 2px 9px}.ts b{color:var(--p);direction:ltr}
+.seg{display:flex;gap:6px}.seg i{flex:1;height:10px;border-radius:6px;background:var(--s3);transition:.3s}.seg i.f{background:var(--p);box-shadow:0 0 10px rgba(52,181,133,.5)}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.apps .cell{min-height:84px;border-color:rgba(52,181,133,.32);padding:14px 12px}
+.apps .iw{width:38px;height:38px;font-size:18px}
+.nav{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--s2) 88%,transparent);border:1px solid var(--bd);box-shadow:0 8px 24px -8px rgba(0,0,0,.6);z-index:20;backdrop-filter:blur(10px)}
+.nav button{display:flex;align-items:center;gap:6px;padding:10px 13px;border-radius:999px;color:var(--t3);font-size:12px;font-weight:700;font-size:21px}
+.nav button span{font-size:12px;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .3s,opacity .2s}
+.nav button.on{background:var(--pd);color:var(--p)}.nav button.on span{max-width:70px;opacity:1}
+.pt{padding-top:50px;font-size:22px;font-weight:800}
+.card{background:var(--s1);border:1px solid var(--hair);border-radius:24px;padding:18px;margin-top:14px}
+.big{font-size:34px;font-weight:800;color:var(--p)}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:14px;direction:ltr}
+.mg i{aspect-ratio:1;border-radius:7px;display:flex;align-items:center;justify-content:center;font:600 10px 'IBM Plex Sans Arabic';font-style:normal;color:var(--t3)}
+.ay{font:400 26px/2.1 'Amiri',serif;text-align:center;margin:8px 0}
+.tf{font-size:13px;color:var(--t3);border-top:1px solid var(--hair);padding-top:10px}.tf b{color:var(--t2)}
+.lk{color:var(--p);font-size:13px;font-weight:700}
+.bars{display:flex;gap:3px;align-items:flex-end;height:18px;direction:ltr}.bars i{width:3px;background:var(--p);border-radius:3px;height:5px;animation:bp .8s ease-in-out infinite}
+.bars i:nth-child(2){animation-delay:.15s}.bars i:nth-child(3){animation-delay:.3s}.bars i:nth-child(4){animation-delay:.1s}.bars.off i{animation:none;height:5px}
+@keyframes bp{50%{height:18px}}
+@media(prefers-reduced-motion:reduce){.bars i{animation:none}}
+/* home screen with widgets */
+.hs{background:linear-gradient(165deg,#173b32 0%,#0c1512 55%,#141c28 100%)}
+.hs .clk{padding:64px 22px 0;text-align:center}.hs .clk b{display:block;font:300 62px/1 'IBM Plex Sans Arabic';direction:ltr}.hs .clk span{font-size:14px;color:var(--t2)}
+.slot{margin:26px 14px 0;height:180px;display:flex;align-items:center;justify-content:center}
+.w{background:color-mix(in srgb,var(--s1) 94%,transparent);border:1px solid var(--hair);border-radius:24px;box-shadow:0 10px 30px -12px #000;width:100%}
+.w.sq{width:150px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.wp{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;padding:10px 4px}
+.wp div{padding:6px 0;border-radius:16px}.wp small{display:block;font-size:11px;color:var(--t3)}.wp b{display:block;font-size:15px;direction:ltr;color:var(--t2)}
+.wp .a{background:var(--pd)}.wp .a small{color:var(--p);font-weight:700}.wp .a b{color:var(--t)}
+.wv{width:210px;padding:10px}.wv div{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;font-size:13px;border-radius:14px}
+.wv div+div:not(.a){border-top:1px solid var(--hair)}.wv .a{background:var(--pd);color:var(--p);font-weight:700}.wv b{direction:ltr;color:var(--t2)}.wv .a b{color:var(--t)}
+.wa{padding:22px 16px;text-align:center}.wa p{font:400 28px/1.8 'Amiri',serif}.wa small{color:var(--t3);font-size:12px}
+.wz{padding:16px;height:150px;display:flex;flex-direction:column}.wz header{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--p);padding-bottom:8px;border-bottom:1px solid var(--hair)}.wz header em{font-style:normal;color:var(--t3);direction:ltr}
+.wz p{flex:1;display:flex;align-items:center;text-align:center;font:400 17px/1.8 'Amiri',serif}
+.wd b{font-size:12px;color:var(--p)}.wd strong{font-size:40px;line-height:1.1;font-weight:700}.wd span{font-size:12px;color:var(--t2)}.wd hr{width:24px;border:0;border-top:1px solid var(--bd);margin:6px 0}.wd small{font-size:11px;color:var(--t3)}
+.wdw{display:flex;align-items:center;gap:16px;padding:16px 22px;text-align:right}.wdw div:first-child{text-align:center}.wdw .sep{width:1px;height:34px;background:var(--bd)}
+.wsg{padding:14px}.wsg header{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:10px}.wsg header em{font-style:normal;color:var(--p)}
+.wsg .mg{margin:0;grid-template-columns:repeat(11,1fr);gap:3px}.wsg .mg i{border-radius:4px;font-size:8px}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 8px;padding:10px 24px 0;margin-top:16px}
+.icons i{aspect-ratio:1;border-radius:16px;background:rgba(255,255,255,.08);width:52px;margin:auto}
+.icons i.j{background:var(--pd);border:1px solid rgba(52,181,133,.4);display:flex;align-items:center;justify-content:center;color:var(--p);font-size:24px}
+.dock{position:absolute;bottom:22px;inset-inline:14px;height:74px;border-radius:30px;background:rgba(255,255,255,.07);display:flex;justify-content:space-around;align-items:center}
+.dock i{width:50px;height:50px;border-radius:16px;background:rgba(255,255,255,.1)}
+/* modal */
+dialog{margin:auto;border:1px solid var(--bd);border-radius:24px;background:var(--s1);color:var(--t);padding:24px;width:min(420px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.7)}dialog h3{font:700 22px 'Amiri',serif;margin-bottom:8px}dialog p{color:var(--t2);font-size:14px;margin-bottom:18px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+<symbol id="stats" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-2-1.3-5-1.7-8-1v14c3-.7 6-.3 8 1 2-1.300 5-1.700 8-1V5c-3-.7-6-.3-8 1zM12 6v14"/></symbol>
+<symbol id="radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M7.500 7.500a6.300 6.300 0 000 9M16.500 7.500a6.300 6.300 0 010 9M4.500 4.500a10.500 10.500 0 000 15M19.500 4.500a10.500 10.500 0 010 15"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.500"/><path d="M5 20c1-4 4-5 7-5s6 1 7 5"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+<symbol id="rise" viewBox="0 0 24 24"><path d="M3 18h18M6 18a6 6 0 0112 0M12 6V3M5 9l1.500 1.500M19 9l-1.500 1.500"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 019.500 4 8 8 0 1020 14.500z"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.500 4.500 0 018-2.500A4.500 4.500 0 0120 9c0 6-8 11-8 11z"/></symbol>
+<symbol id="beads" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="10" r="2"/><circle cx="18" cy="10" r="2"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
+</defs></svg>
+
+<header class="top"><div class="wrap">
+  <div class="logo"><span class="star"></span>جليس <small>1.0.0</small></div>
+  <button class="btn" onclick="apk.showModal()">تحميل APK</button>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+  <div>
+    <div class="eyebrow"><span class="star"></span>تطبيق أندرويد</div>
+    <h1>جليس</h1>
+    <p class="lead">مواقيت الصلاة والمصحف والأحاديث والأذكار والإذاعات في تطبيق واحد. الحساب على جهازك، والتنبيهات تشتغل من غير إنترنت.</p>
+    <div class="cta"><button class="btn" onclick="apk.showModal()">تحميل الإصدار 1.0.0</button><a class="btn ghost" href="#widgets">شوف الويدجت</a></div>
+    <ol class="index">
+      <li><b>مواقيت الصلاة</b><span>حساب محلي، تنبيهات الأذان، وتحديث عند منتصف الليل أو تغيّر الوقت والمنطقة</span></li>
+      <li><b>المصحف والتفسير الميسر</b><span>قراءة الآيات وتشغيل التلاوات</span></li>
+      <li><b>المكتبة النبوية</b><span>الكتب التسعة والأربعون النووية</span></li>
+      <li><b>الأذكار والسبحة</b><span>أذكار الصباح والمساء وعداد تسبيح</span></li>
+      <li><b>الإذاعات المباشرة</b><span>بث القراء مع تحكم من الإشعارات</span></li>
+      <li><b>الإحصاء والسمات</b><span>متابعة الالتزام اليومي والشهري وتخصيص الشكل</span></li>
+    </ol>
+  </div>
+
+  <!-- phone 1: real app -->
+  <div><div class="pw"><div class="phone"><div class="scr">
+    <div class="sb"><span>4:16</span><i><s></s><s></s></i></div><div class="cam"></div>
+    <div class="page on" id="p-home">
+      <div class="sky">
+        <div class="hh"><b>مرحبًا بك</b><div class="pf"><svg class="ic"><use href="#user"/></svg></div></div>
+        <div class="d">الجمعة</div><div class="tm">4:16 AM</div>
+        <div class="hj">1 رجب 1448 هـ</div><div class="gr">11 ديسمبر 2026</div>
+        <div class="lc"><svg class="ic"><use href="#pin"/></svg>القاهرة، مصر</div>
+      </div>
+      <div class="ringcard">
+        <div class="ring"><svg viewBox="0 0 220 220"><circle class="bg" cx="110" cy="110" r="96"/><circle class="fg" cx="110" cy="110" r="96"/></svg>
+          <div class="rc"><small>باقي لصلاة <b>الفجر</b></small><div class="tmr" id="tmr">00:56:00</div><em>الفجر 5:12 ص</em></div></div>
+        <div class="g5" id="g5"></div>
+      </div>
+      <div class="sh"><span class="star"></span>أوقات إضافية</div>
+      <div class="g4">
+        <div class="cell"><div class="n">الشروق</div><div class="v">06:35<span>ص</span></div></div>
+        <div class="cell"><div class="n">الضحى</div><div class="v">06:52<span>ص</span></div></div>
+        <div class="cell"><div class="n">منتصف الليل</div><div class="v">11:07<span>م</span></div></div>
+        <div class="cell"><div class="n">الثلث الأخير</div><div class="v">01:09<span>ص</span></div></div>
+      </div>
+      <div class="ts"><span id="tsub">لم تبدأ بعد</span><b id="tfrac">0 / 5</b></div>
+      <div class="seg" id="seg"></div>
+      <div class="sh"><span class="star"></span>تطبيقاتك اليومية</div>
+      <div class="apps">
+        <div class="cell"><div class="iw"><svg class="ic"><use href="#edit"/></svg></div><div class="n">تعديل وقت الصلاة</div></div>
+        <div class="cell"><div class="iw"><svg class="ic"><use href="#sun"/></svg></div><div class="n">الأذكار</div></div>
+        <div class="cell"><div class="iw"><svg class="ic"><use href="#heart"/></svg></div><div class="n">المفضلة</div></div>
+        <div class="cell"><div class="iw"><svg class="ic"><use href="#beads"/></svg></div><div class="n">السبحة</div></div>
+      </div>
+    </div>
+    <div class="page" id="p-stats"><div class="pt">الإحصاء</div>
+      <div class="card"><div style="color:var(--t3);font-size:13px">ديسمبر 2026</div><div class="big">22 <small style="font-size:14px;color:var(--t2);font-weight:600">يوم مكتمل</small></div><div class="mg" id="mg"></div></div></div>
+    <div class="page" id="p-quran"><div class="pt">المصحف</div>
+      <div class="card"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>سورة الشرح · 5–6</span><button class="lk" id="tfb">إخفاء التفسير</button></div>
+        <p class="ay">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا<br>إِنَّ مَعَ الْعُسْرِ يُسْرًا</p>
+        <div class="tf" id="tfx"><b>التفسير الميسر: </b>فإن مع الشدة والضيق سعة وتيسيرًا، إن مع ذلك العسر يسرًا آخر.</div></div></div>
+    <div class="page" id="p-radio"><div class="pt">الراديو</div>
+      <div class="card" style="display:flex;align-items:center;gap:14px"><div class="bars" id="bars"><i></i><i></i><i></i><i></i></div>
+        <div style="flex:1"><b>إذاعة القرآن الكريم</b><div style="font-size:12px;color:var(--t3)">بث مباشر</div></div><button class="lk" id="rb">إيقاف</button></div></div>
+    <nav class="nav" id="nav">
+      <button class="on" data-p="home"><svg class="ic"><use href="#home"/></svg><span>الرئيسية</span></button>
+      <button data-p="stats"><svg class="ic"><use href="#stats"/></svg><span>الإحصاء</span></button>
+      <button data-p="quran"><svg class="ic"><use href="#book"/></svg><span>المصحف</span></button>
+      <button data-p="radio"><svg class="ic"><use href="#radio"/></svg><span>الراديو</span></button>
+    </nav>
+    <div class="gest"></div>
+  </div></div></div>
+  <p style="text-align:center;color:var(--t3);font-size:12px;margin-top:12px">تفاعلي: اضغط على الصلوات وعلى شريط التنقل</p></div>
+</div>
+</main>
+
+<section class="blk" id="widgets"><div class="wrap two rev">
+  <div class="copy">
+    <div class="sec-lab"><span class="star"></span>ويدجت الشاشة الرئيسية</div>
+    <h2>خمس ويدجت على شاشتك</h2>
+    <p>تتغيّر مع تغيّر التاريخ والوقت والمنطقة الزمنية، وتتكيّف مع مقاس الويدجت اللي تختاره.</p>
+    <div class="chips" id="chips"></div>
+    <p class="wdesc" id="wdesc"></p>
+    <div class="ctl" id="ctl"></div>
+  </div>
+  <div><div class="pw"><div class="phone"><div class="scr hs">
+    <div class="sb"><span>4:16</span><i><s></s><s></s></i></div><div class="cam"></div>
+    <div class="clk"><b>4:16</b><span>الجمعة، 11 ديسمبر</span></div>
+    <div class="slot" id="slot"></div>
+    <div class="icons"><i class="j"><svg class="ic"><use href="#moon"/></svg></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="dock"><i></i><i></i><i></i><i></i></div><div class="gest"></div>
+  </div></div></div></div>
+</div></section>
+
+
+<dialog id="apk"><h3>تحميل جليس 1.0.0</h3><p id="apkt">اضغط «بدء التحميل» لحفظ <code>jalees-release-v1.0.0.apk</code> ثم افتحه على جهازك للتثبيت.</p>
+  <div class="cta"><a class="btn" id="apka" href="#" onclick="return dl()">بدء التحميل</a><button class="btn ghost" onclick="apk.close()">إغلاق</button></div></dialog>
+
+<script>
+const APK_URL=''; // ضع رابط ملف APK المباشر هنا
+function dl(){if(!APK_URL){document.getElementById('apkt').textContent='لم يتم تعيين APK_URL في السكربت بعد.';return false}location.href=APK_URL;return true}
+const $=s=>document.querySelector(s);
+function fit(){document.querySelectorAll('.pw').forEach(w=>w.style.setProperty('--s',Math.min(1,(w.parentElement.clientWidth-4)/372)))}
+addEventListener('resize',fit);fit();
+/* app */
+const P=[['الفجر','05:12','ص','rise'],['الجمعة','11:55','ص','sun'],['العصر','02:45','م','sun'],['المغرب','05:02','م','rise'],['العشاء','06:26','م','moon']],done=new Set;
+function paint(){$('#g5').innerHTML=P.map((p,i)=>`<div class="cell${i==0?' nx':''}${done.has(i)?' done':''}" data-i="${i}"><div class="iw"><svg class="ic"><use href="#${p[3]}"/></svg></div><div class="n">${p[0]}</div><div class="v">${p[1]}<span>${p[2]}</span></div></div>`).join('');
+ $('#seg').innerHTML=P.map((_,i)=>`<i class="${done.has(i)?'f':''}"></i>`).join('');$('#tfrac').textContent=done.size+' / 5';$('#tsub').textContent=done.size?done.size==5?'أتممت اليوم':'ما شاء الله':'لم تبدأ بعد'}
+$('#g5').onclick=e=>{const c=e.target.closest('.cell');if(!c)return;const i=+c.dataset.i;done.has(i)?done.delete(i):done.add(i);paint()};paint();
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id=='p-'+b.dataset.p))};
+let sec=56*60;setInterval(()=>{sec=sec>0?sec-1:56*60;const f=n=>String(n).padStart(2,'0');$('#tmr').textContent=`${f(sec/3600|0)}:${f(sec/60%60|0)}:${f(sec%60)}`},1000);
+const days=[5,5,4,5,3,5,5,2,5,5,5,4,1,5,5,5,3,5,5,5,0,4,5,5,5,5,3,5,5,0,0],col=v=>v<1?['var(--s3)','']:v<3?['#16543e','']:v==3?['#1f6e53','']:v==4?['#2a9a71','']:['var(--p)','#06130d'];
+const grid=(n,cls)=>days.slice(0,n).map((v,i)=>{const c=col(v);return `<i style="background:${c[0]};color:${c[1]||'var(--t3)'};${i==10?'outline:1.5px solid var(--t)':''}">${i+1}</i>`}).join('');
+$('#mg').innerHTML=grid(31);
+$('#tfb').onclick=()=>{const h=$('#tfx').hidden=!$('#tfx').hidden;$('#tfb').textContent=h?'إظهار التفسير':'إخفاء التفسير'};
+let pl=1;$('#rb').onclick=()=>{pl=!pl;$('#bars').classList.toggle('off',!pl);$('#rb').textContent=pl?'إيقاف':'تشغيل'};
+/* widgets */
+const A=['اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ','أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ','سُبْحَانَ اللَّهِ وَبِحَمْدِهِ سُبْحَانَ اللَّهِ الْعَظِيمِ'],
+Y=[['إِنَّ مَعَ الْعُسْرِ يُسْرًا','الشرح : 6'],['وَقُل رَّبِّ زِدْنِي عِلْمًا','طه : 114'],['أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ','الرعد : 28']];
+const st={prayer:0,ayah:0,azkar:0,date:0,stats:0};
+const W={
+ prayer:{n:'المواقيت',d:'يبرز الصلاة التالية تلقائيًا، ويتحدث مع تغيّر الوقت.',b:['عرض رأسي','عرض أفقي'],r(){const a=[['الفجر','05:12'],['الجمعة','11:55'],['العصر','02:45'],['المغرب','05:02'],['العشاء','06:26']],k=2;
+  return st.prayer?`<div class="w wv">${a.map((x,i)=>`<div class="${i==k?'a':''}"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`:`<div class="w wp">${a.map((x,i)=>`<div class="${i==k?'a':''}"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div>`}},
+ ayah:{n:'آية اليوم',d:'آية يومية بخط أميري.',b:['آية أخرى','آية أخرى'],r(){const y=Y[st.ayah%3];return `<div class="w wa"><p>${y[0]}</p><small>${y[1]}</small></div>`}},
+ azkar:{n:'الأذكار',d:'أذكار الصباح والمساء مع تنقل مباشر.',b:['الذكر التالي','الذكر التالي'],r(){const i=st.azkar%3;return `<div class="w wz"><header><span>أذكار الصباح</span><em>${i+1} / 3</em></header><p>${A[i]}</p></div>`}},
+ date:{n:'التاريخ',d:'الميلادي والهجري بحساب أم القرى.',b:['وضع عريض','وضع مربع'],r(){return st.date?`<div class="w wdw wd"><div><b>الجمعة</b><br><strong>11</strong></div><div class="sep"></div><div><span>ديسمبر 2026</span><br><small>1 رجب 1448 هـ</small></div></div>`:`<div class="w sq wd"><b>الجمعة</b><strong>11</strong><span>ديسمبر 2026</span><hr><small>1 رجب 1448 هـ</small></div>`}},
+ stats:{n:'الإحصائيات',d:'خريطة أيام الشهر حسب الصلوات المنجزة.',b:null,r(){return `<div class="w wsg"><header><span>ديسمبر 2026</span><em>22 يوم مكتمل</em></header><div class="mg">${grid(31)}</div></div>`}}
+};
+let cur='prayer';
+function show(){const w=W[cur];$('#slot').innerHTML=w.r();$('#wdesc').textContent=w.d;
+ $('#ctl').innerHTML=w.b?`<button class="btn ghost" id="cb">${w.b[st[cur]%2?1:0]}</button>`:'';const cb=$('#cb');if(cb)cb.onclick=()=>{st[cur]++;show()};
+ document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.k==cur))}
+$('#chips').innerHTML=Object.keys(W).map(k=>`<button class="chip" data-k="${k}">${W[k].n}</button>`).join('');
+$('#chips').onclick=e=>{const c=e.target.closest('.chip');if(c){cur=c.dataset.k;show()}};show();
+</script>
+</body>
+</html>
